@@ -1,0 +1,79 @@
+form{
+            border: 1px solid black;
+            padding: 20px;
+            border-radius: 5px;
+            width: 900px;
+            height: 150px;
+            margin: 30px auto;
+            background-color: beige;
+}
+
+label{
+            font-weight: bold;
+            color: solid black;
+}
+
+.mensaje{
+            text-align: center;
+            color: blue;
+}
+
+html{
+            margin: 0;
+            padding: 0;
+            height: 100%;
+}
+
+header{
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            color: white;
+            font-size: larger;
+}
+        
+body{
+            padding: 80px;
+            text-align: center;
+}
+    
+nav{
+            width: 1300px;
+            height: 60px;
+            padding: 15px;
+            background: linear-gradient(to bottom, #4169E1, #79d2e6);
+            border-radius: 15px;
+}
+
+nav a {
+  margin: 10px;
+  text-decoration: none;
+  color: #333;
+}
+
+ul{
+    display: flex;
+    justify-content: space-around;
+    flex-direction: row;
+    gap: 6px;
+}
+
+li{
+            color: white;
+            font-size: larger;
+            font-family: 'Times New Roman', Times, serif;
+}
+
+.boton-enlace{
+  text-decoration: none;
+  background-color: #4169E1;
+  color: black;
+  padding: 10px 20px;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+.redes-sociales {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px;
+}

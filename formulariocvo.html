@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORMULARIO CONSULTORIO VITALIS ODONTOLOGÍA</title>
+    <link rel="icon" type="image/png" href="img/icono.png">
+    <link rel="stylesheet" href="styleoriginal.css">
+</head>
+<P></P>
+<body>
+<h1>REALIZA EL SIGUIENTE FORMULARIO PARA SOLICITAR UNA CITA:</h1>
+<p></p>
+        <form id="muestras" style="display: flex; flex-direction: row; justify-content: space-around; gap: 7px;">
+            <div class="dental1">
+        <img class="diente1" src="img/sr1.jpg" alt="imagen-dental">
+            </div>
+            <p></p>
+            <div class="dental2">
+        <img class="diente2" src="img/sr2.jpg" alt="imagen-dental2">
+            </div>
+            <p></p>
+            <div class="dental3">
+        <img class="diente3" src="img/sr3.jpg" alt="imagen-dental3">
+            </div>
+            <p></p>
+            <div class="dental4">
+        <img class="diente4" src="img/sr4.jpg" alt="imagen-dental4">
+            </div>
+            <p></p>
+        </form>
+            <p></p>
+        <form id="formulariodental" style="width: 900px; height: 600px;">
+            <h2>¿QUÉ NECESITAS DE NOSOTROS?</h2>
+            <label>TRATAMIENTO</label>
+            <select id="tratamiento">
+                <option>Blanqueamiento</option>
+                <option>Extracción</option>
+                <option>Ortodoncia</option>
+                <option>Limpieza dental</option>
+                <option>Otro</option>
+            </select> 
+            <p></p>
+            <label for="nombres"> Nombres:</label><br>
+            <input type="text" id="nombres" name="nombres" required><p></p>
+
+            <label for="apellidos"> Apellidos:</label><br>
+            <input type="text" id="apellidos" name="apellidos" required><p></p>
+
+            <label for="genero"> Género:</label><br>
+            <input type="text" id="genero" name="genero" required><p></p>
+
+            <label for="edad"> Edad:</label><br>
+            <input type="number" id="edad" name="edad" required><p></p>
+
+             <label for="correo"> Correo electr&oacute;nico:</label><br>
+            <input type="email" id="correo" name="correo" required><p></p>
+
+            <label for="telefono"> Telefono:</label><br>
+            <input type="tel" id="telefono" name="telefono" required><p></p> 
+
+             <label for="direccion"> Dirección:</label><br>
+            <input type="text" id="direccion" name="direccion" required><p></p>
+
+            <label for="coment"> Sugerencias y comentarios:</label><br>
+            <input type="text" id="coment" name="coment" required><p></p>
+
+            <button type="submit"> Enviar </button>
+        </form>
+
+        <p class="mensaje" id="mensaje"></p>
+
+        <script>
+            const url = "https://script.google.com/macros/s/AKfycbxJRq3qHAo0wQM6i5XJq8wQlSk_8YB6OKt_HHh31QpmlHb_oFzwPt0lsZ-Ag7cO5xPT/exec";
+
+            document.getElementById("formulariodental")
+            .addEventListener("submit", function(e){
+
+                e.preventDefault();
+                
+                const datos = {
+                    tratamiento: document.getElementById("tratamiento").value,
+                    nombres: document.getElementById("nombres").value,
+                    apellidos: document.getElementById("apellidos").value,
+                    genero: document.getElementById("genero").value,
+                    edad: document.getElementById("edad").value,
+                    telefono: document.getElementById("telefono").value,
+                    correo: document.getElementById("correo").value,
+                    direccion: document.getElementById("direccion").value,
+                    coment: document.getElementById("coment").value,
+                };
+
+                fetch(url, {
+                   method: "POST", 
+                   body: JSON.stringify(datos) 
+                })
+                .then(res=> res.json())
+                .then(data => {
+                    document.getElementById("mensaje").innerHTML =
+                    "Datos guardados correctamente";
+                    document.getElementById("formulariodental").reset();
+                })
+                .catch(error => {
+                    document.getElementById("mensaje").innerHTML =
+                    "Error al guardar";
+                });
+
+            });
+
+        </script>
+</body>
+</html>
